@@ -1,0 +1,96 @@
+{
+ "frames": [
+  {
+   "scan_midpoint_utc": "2021-06-12T18:10:28.150Z",
+   "offset_s": 28.15,
+   "cloud_top_file": "OR_ABI-L2-ACHAM1-M6_G16_s20211631810253_e20211631810310_c20211631811307.nc",
+   "visible_file": "OR_ABI-L2-CMIPM1-M6C02_G16_s20211631810253_e20211631810310_c20211631810377.nc",
+   "cloud_fraction_in_area": 0.873
+  },
+  {
+   "scan_midpoint_utc": "2021-06-12T18:11:25.250Z",
+   "offset_s": 85.25,
+   "cloud_top_file": "OR_ABI-L2-ACHAM1-M6_G16_s20211631811224_e20211631811281_c20211631812296.nc",
+   "visible_file": "OR_ABI-L2-CMIPM1-M6C02_G16_s20211631811224_e20211631811281_c20211631811353.nc",
+   "cloud_fraction_in_area": 0.874
+  },
+  {
+   "scan_midpoint_utc": "2021-06-12T18:12:25.250Z",
+   "offset_s": 145.25,
+   "cloud_top_file": "OR_ABI-L2-ACHAM1-M6_G16_s20211631812224_e20211631812281_c20211631813335.nc",
+   "visible_file": "OR_ABI-L2-CMIPM1-M6C02_G16_s20211631812224_e20211631812281_c20211631812349.nc",
+   "cloud_fraction_in_area": 0.873
+  },
+  {
+   "scan_midpoint_utc": "2021-06-12T18:13:25.250Z",
+   "offset_s": 205.25,
+   "cloud_top_file": "OR_ABI-L2-ACHAM1-M6_G16_s20211631813224_e20211631813281_c20211631814396.nc",
+   "visible_file": "OR_ABI-L2-CMIPM1-M6C02_G16_s20211631813224_e20211631813281_c20211631813353.nc",
+   "cloud_fraction_in_area": 0.876
+  },
+  {
+   "scan_midpoint_utc": "2021-06-12T18:14:25.250Z",
+   "offset_s": 265.25,
+   "cloud_top_file": "OR_ABI-L2-ACHAM1-M6_G16_s20211631814224_e20211631814281_c20211631815358.nc",
+   "visible_file": "OR_ABI-L2-CMIPM1-M6C02_G16_s20211631814224_e20211631814281_c20211631814354.nc",
+   "cloud_fraction_in_area": 0.881
+  },
+  {
+   "scan_midpoint_utc": "2021-06-12T18:15:25.250Z",
+   "offset_s": 325.25,
+   "cloud_top_file": "OR_ABI-L2-ACHAM1-M6_G16_s20211631815224_e20211631815281_c20211631816306.nc",
+   "visible_file": "OR_ABI-L2-CMIPM1-M6C02_G16_s20211631815224_e20211631815281_c20211631815354.nc",
+   "cloud_fraction_in_area": 0.873
+  },
+  {
+   "scan_midpoint_utc": "2021-06-12T18:16:25.250Z",
+   "offset_s": 385.25,
+   "cloud_top_file": "OR_ABI-L2-ACHAM1-M6_G16_s20211631816224_e20211631816281_c20211631817368.nc",
+   "visible_file": "OR_ABI-L2-CMIPM1-M6C02_G16_s20211631816224_e20211631816281_c20211631816361.nc",
+   "cloud_fraction_in_area": 0.863
+  },
+  {
+   "scan_midpoint_utc": "2021-06-12T18:17:25.250Z",
+   "offset_s": 445.25,
+   "cloud_top_file": "OR_ABI-L2-ACHAM1-M6_G16_s20211631817224_e20211631817281_c20211631818266.nc",
+   "visible_file": "OR_ABI-L2-CMIPM1-M6C02_G16_s20211631817224_e20211631817281_c20211631817356.nc",
+   "cloud_fraction_in_area": 0.869
+  },
+  {
+   "scan_midpoint_utc": "2021-06-12T18:18:25.250Z",
+   "offset_s": 505.25,
+   "cloud_top_file": "OR_ABI-L2-ACHAM1-M6_G16_s20211631818224_e20211631818281_c20211631819303.nc",
+   "visible_file": "OR_ABI-L2-CMIPM1-M6C02_G16_s20211631818224_e20211631818281_c20211631818353.nc",
+   "cloud_fraction_in_area": 0.881
+  },
+  {
+   "scan_midpoint_utc": "2021-06-12T18:19:25.250Z",
+   "offset_s": 565.25,
+   "cloud_top_file": "OR_ABI-L2-ACHAM1-M6_G16_s20211631819224_e20211631819281_c20211631820360.nc",
+   "visible_file": "OR_ABI-L2-CMIPM1-M6C02_G16_s20211631819224_e20211631819281_c20211631819355.nc",
+   "cloud_fraction_in_area": 0.872
+  },
+  {
+   "scan_midpoint_utc": "2021-06-12T18:20:28.150Z",
+   "offset_s": 628.15,
+   "cloud_top_file": "OR_ABI-L2-ACHAM1-M6_G16_s20211631820253_e20211631820310_c20211631821326.nc",
+   "visible_file": "OR_ABI-L2-CMIPM1-M6C02_G16_s20211631820253_e20211631820310_c20211631820381.nc",
+   "cloud_fraction_in_area": 0.868
+  }
+ ],
+ "atlas": {
+  "columns": 4,
+  "rows": 3,
+  "height_tile_size": 161,
+  "image_tile_size": 644
+ },
+ "extent": {
+  "half_width_m": 161000.0,
+  "height_step_m": 2000.0,
+  "image_step_m": 500.0
+ },
+ "method": "格子点ごとに、雲頂の高さにある点を衛星が見る走査角を求め、雲頂高度と可視画像の値を取り出した (視差の補正)。雲頂高度は品質が良い画素だけを雲として使った。可視画像はガンマ 2.2 で明るさを整えた。",
+ "height_note": "雲頂高度は海抜の値として、楕円体高と同じに扱った。",
+ "position_frame": "LMA の観測網の中心を原点とする東・北・上 (m)。WGS84 楕円体で計算。",
+ "citation": "NOAA GOES-R Series, GOES-16 ABI L2 Cloud Top Height (ACHA) and Cloud and Moisture Imagery (CMIP), Mesoscale sector 1. Accessed via the NOAA Open Data Dissemination Program on AWS."
+}

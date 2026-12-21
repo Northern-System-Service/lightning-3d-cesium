@@ -1,0 +1,114 @@
+{
+ "station": "KHTX",
+ "radar": {
+  "lat": 34.93055725097656,
+  "lon": -86.08361053466797,
+  "height_m": 566.0,
+  "vcp": 212
+ },
+ "source_files": [
+  "KHTX20210612_180635_V06",
+  "KHTX20210612_181059_V06",
+  "KHTX20210612_181523_V06",
+  "KHTX20210612_181956_V06"
+ ],
+ "volumes": [
+  {
+   "start_utc": "2021-06-12T18:06:35Z",
+   "offset_s": -204.739,
+   "points": 101127,
+   "elevations_deg": [
+    0.44,
+    0.83,
+    1.27,
+    1.76,
+    2.37,
+    3.07,
+    3.95,
+    5.04,
+    6.35,
+    7.94,
+    9.93,
+    12.36,
+    15.47,
+    19.38
+   ]
+  },
+  {
+   "start_utc": "2021-06-12T18:10:59Z",
+   "offset_s": 59.183,
+   "points": 109294,
+   "elevations_deg": [
+    0.44,
+    0.83,
+    1.27,
+    1.76,
+    2.37,
+    3.07,
+    3.95,
+    5.03,
+    6.36,
+    7.92,
+    9.93,
+    12.37,
+    15.48,
+    19.38
+   ]
+  },
+  {
+   "start_utc": "2021-06-12T18:15:23Z",
+   "offset_s": 323.036,
+   "points": 113397,
+   "elevations_deg": [
+    0.44,
+    0.83,
+    1.27,
+    1.76,
+    2.37,
+    3.07,
+    3.95,
+    5.01,
+    6.37,
+    7.93,
+    9.93,
+    12.36,
+    15.48,
+    19.38
+   ]
+  },
+  {
+   "start_utc": "2021-06-12T18:19:56Z",
+   "offset_s": 596.87,
+   "points": 119764,
+   "elevations_deg": [
+    0.44,
+    0.83,
+    1.27,
+    1.76,
+    2.37,
+    3.07,
+    3.95,
+    5.05,
+    6.37,
+    7.92,
+    9.93,
+    12.36,
+    15.48,
+    19.38
+   ]
+  }
+ ],
+ "grid": {
+  "horizontal_step_m": 1000.0,
+  "radius_m": 150000.0,
+  "levels_m": [
+   500.0,
+   18000.0,
+   500.0
+  ],
+  "min_dbz": 10.0
+ },
+ "method": "格子点ごとに上下の仰角の走査から一番近いゲートの値を取り、仰角で線形に補間した。電波の屈折は地球の半径を 4/3 倍にして近似した。",
+ "position_frame": "LMA の観測網の中心を原点とする東・北・上 (m)。WGS84 楕円体で計算。",
+ "citation": "NOAA National Weather Service (NWS) Radar Operations Center. 1991. NOAA Next Generation Radar (NEXRAD) Level 2 Base Data. NOAA National Centers for Environmental Information. https://doi.org/10.7289/V5W9574V"
+}

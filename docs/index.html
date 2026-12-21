@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>雷の放電路を3次元で再生する</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/cesium@1.147.0/Build/Cesium/Widgets/widgets.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/cesium@1.147.0/Build/Cesium/Cesium.js"></script>
+</head>
+<body>
+  <div id="cesiumContainer"></div>
+
+  <aside id="panel">
+    <h1>雷の放電路を3次元で再生する</h1>
+    <p class="sub" id="subtitle">Lightning Mapping Array</p>
+
+    <section>
+      <div class="row space">
+        <label for="time">時刻 (UTC)</label>
+        <span id="timeLabel" class="value"></span>
+      </div>
+      <canvas id="timeline" height="48"></canvas>
+      <input id="time" type="range" min="0" max="600" step="0.01" value="0">
+      <div class="row">
+        <button type="button" id="play">再生</button>
+        <select id="speed" aria-label="再生速度">
+          <option value="0.05">0.05倍</option>
+          <option value="0.1">0.1倍</option>
+          <option value="0.2" selected>0.2倍</option>
+          <option value="0.5">0.5倍</option>
+          <option value="1">1倍</option>
+          <option value="5">5倍</option>
+          <option value="20">20倍</option>
+        </select>
+      </div>
+      <div class="row space">
+        <label for="window">点を残す時間</label>
+        <select id="window">
+          <option value="0.1">0.1秒</option>
+          <option value="0.2">0.2秒</option>
+          <option value="0.5">0.5秒</option>
+          <option value="1" selected>1秒</option>
+          <option value="2">2秒</option>
+          <option value="5">5秒</option>
+          <option value="10">10秒</option>
+        </select>
+      </div>
+      <div class="row space">
+        <label for="glowDuration">現れた点を光らせる時間</label>
+        <select id="glowDuration">
+          <option value="0">光らせない</option>
+          <option value="0.02">0.02秒</option>
+          <option value="0.05" selected>0.05秒</option>
+          <option value="0.1">0.1秒</option>
+          <option value="0.2">0.2秒</option>
+          <option value="0.5">0.5秒</option>
+        </select>
+      </div>
+      <div class="row space">
+        <label for="glowStrength">光の強さ</label>
+        <span id="glowStrengthLabel" class="value"></span>
+      </div>
+      <input id="glowStrength" type="range" min="1" max="5" step="0.5" value="3">
+      <label class="check"><input id="showAll" type="checkbox"> 10分間の全点を重ねる</label>
+    </section>
+
+    <section>
+      <div class="row space">
+        <label for="chi2">換算χ²の上限</label>
+        <span id="chi2Label" class="value"></span>
+      </div>
+      <input id="chi2" type="range" min="0.5" max="5" step="0.1" value="2">
+      <div class="row space">
+        <label for="minStations">観測局数の下限</label>
+        <span id="minStationsLabel" class="value"></span>
+      </div>
+      <input id="minStations" type="range" min="6" max="12" step="1" value="7">
+      <p class="note" id="count"></p>
+    </section>
+
+    <section>
+      <div class="row">
+        <label class="check"><input type="radio" name="layerMode" value="points" checked> 点だけ</label>
+        <label class="check"><input type="radio" name="layerMode" value="lines"> 推定した放電路</label>
+        <label class="check"><input type="radio" name="layerMode" value="both"> 両方</label>
+      </div>
+      <div class="row space">
+        <label for="linkDistance">線で結ぶ距離の上限</label>
+        <span id="linkDistanceLabel" class="value"></span>
+      </div>
+      <input id="linkDistance" type="range" min="0.5" max="5" step="0.5" value="2">
+      <p class="note" id="linkInfo"></p>
+    </section>
+
+    <section>
+      <label class="check"><input id="showRadar" type="checkbox" checked> 雨雲の立体 (レーダーの反射強度)</label>
+      <div class="legend-bar" id="radarLegend"></div>
+      <div class="row space legend-labels">
+        <span id="radarLegendLeft"></span><span id="radarLegendRight"></span>
+      </div>
+      <div class="row space">
+        <label for="radarMinDbz">表示する反射強度の下限</label>
+        <span id="radarMinDbzLabel" class="value"></span>
+      </div>
+      <input id="radarMinDbz" type="range" min="10" max="50" step="5" value="30">
+      <div class="row space">
+        <label for="radarOpacity">雨雲の濃さ</label>
+        <span id="radarOpacityLabel" class="value"></span>
+      </div>
+      <input id="radarOpacity" type="range" min="0.05" max="1" step="0.05" value="0.1">
+      <label class="check"><input id="showCloudTop" type="checkbox"> 雲の上面 (衛星の雲頂高度と可視画像)</label>
+      <div class="row space">
+        <label for="cloudOpacity">雲の上面の濃さ</label>
+        <span id="cloudOpacityLabel" class="value"></span>
+      </div>
+      <input id="cloudOpacity" type="range" min="0.1" max="1" step="0.05" value="0.8">
+      <div class="row space">
+        <label for="thinCloud">薄い雲を消す強さ</label>
+        <span id="thinCloudLabel" class="value"></span>
+      </div>
+      <input id="thinCloud" type="range" min="0" max="0.9" step="0.05" value="0.6">
+      <p class="note" id="cloudInfo"></p>
+    </section>
+
+    <section>
+      <div class="row">
+        <label class="check"><input type="radio" name="colorMode" value="0" checked> 新しさで色分け</label>
+        <label class="check"><input type="radio" name="colorMode" value="1"> 高度で色分け</label>
+      </div>
+      <div class="legend-bar" id="legendBar"></div>
+      <div class="row space legend-labels">
+        <span id="legendLeft"></span><span id="legendMid"></span><span id="legendRight"></span>
+      </div>
+      <div class="row space">
+        <label for="pointSize">点の大きさ</label>
+        <span id="pointSizeLabel" class="value"></span>
+      </div>
+      <input id="pointSize" type="range" min="1" max="8" step="1" value="3">
+      <label class="check"><input id="showStations" type="checkbox" checked> 観測局</label>
+      <label class="check"><input id="showRuler" type="checkbox" checked> 高度の目盛</label>
+      <div class="row">
+        <button type="button" data-view="oblique">斜めから</button>
+        <button type="button" data-view="top">真上から</button>
+        <button type="button" data-view="side">南から水平に</button>
+      </div>
+    </section>
+
+    <section>
+      <p class="note" id="linkNote"></p>
+      <p class="note">高度の基準 (楕円体高か標高か) は未確認で、楕円体高として描いた。</p>
+      <p class="note">雨雲の立体は気象レーダー (NEXRAD KHTX) の反射強度を 1 km 間隔の格子にしたもの。</p>
+      <p class="note">雲の上面は気象衛星 GOES-16 の雲頂高度の面に可視画像を貼ったもの。</p>
+      <p class="note" id="status">読み込み中</p>
+    </section>
+
+    <p class="note credit" id="citation"></p>
+    <p class="note credit" id="radarCitation"></p>
+    <p class="note credit" id="satelliteCitation"></p>
+  </aside>
+
+  <script src="clouds.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>

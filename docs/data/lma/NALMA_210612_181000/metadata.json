@@ -1,0 +1,146 @@
+{
+ "location": "NALMA",
+ "source_file": "NALMA_210612_181000_0600.dat.gz",
+ "start_utc": "2021-06-12T18:10:00Z",
+ "seconds": 600,
+ "center": {
+  "lat": 34.72461,
+  "lon": -86.64533,
+  "alt": 0.0
+ },
+ "events_in_file": 996539,
+ "points": 901430,
+ "filters_applied": {
+  "max_distance_km": 150.0,
+  "altitude_m": [
+   0.0,
+   20000.0
+  ],
+  "removed": 95109
+ },
+ "analysis": {
+  "max_chi2": 5.0,
+  "min_stations": 6
+ },
+ "station_count_range": [
+  6,
+  12
+ ],
+ "stations": [
+  {
+   "id": "A",
+   "name": "firetower",
+   "lat": 34.8092586,
+   "lon": -87.0357225,
+   "alt": 207.62,
+   "active": true
+  },
+  {
+   "id": "B",
+   "name": "boeing",
+   "lat": 34.6433808,
+   "lon": -86.7714025,
+   "alt": 174.4,
+   "active": true
+  },
+  {
+   "id": "C",
+   "name": "annex",
+   "lat": 34.7253536,
+   "lon": -86.6449781,
+   "alt": 198.3,
+   "active": true
+  },
+  {
+   "id": "D",
+   "name": "keel",
+   "lat": 34.6656331,
+   "lon": -86.3586129,
+   "alt": 486.5,
+   "active": true
+  },
+  {
+   "id": "E",
+   "name": "mtsano",
+   "lat": 34.7455622,
+   "lon": -86.5126506,
+   "alt": 507.4,
+   "active": true
+  },
+  {
+   "id": "F",
+   "name": "ardmore",
+   "lat": 34.9836496,
+   "lon": -86.8393545,
+   "alt": 288.1,
+   "active": true
+  },
+  {
+   "id": "G",
+   "name": "aamu",
+   "lat": 34.8996936,
+   "lon": -86.5578487,
+   "alt": 218.6,
+   "active": true
+  },
+  {
+   "id": "H",
+   "name": "green",
+   "lat": 34.6121906,
+   "lon": -86.5196873,
+   "alt": 465.2,
+   "active": true
+  },
+  {
+   "id": "I",
+   "name": "owen",
+   "lat": 34.7860321,
+   "lon": -86.8247285,
+   "alt": 229.8,
+   "active": false
+  },
+  {
+   "id": "J",
+   "name": "hospital",
+   "lat": 34.5231382,
+   "lon": -86.9681644,
+   "alt": 213.7,
+   "active": true
+  },
+  {
+   "id": "K",
+   "name": "courtland",
+   "lat": 34.6578669,
+   "lon": -87.3436469,
+   "alt": 157.25,
+   "active": true
+  },
+  {
+   "id": "L",
+   "name": "pulaski",
+   "lat": 35.1532036,
+   "lon": -87.0611744,
+   "alt": 204.66,
+   "active": true
+  },
+  {
+   "id": "M",
+   "name": "fayetteville",
+   "lat": 35.0684567,
+   "lon": -86.5624089,
+   "alt": 276.69,
+   "active": true
+  },
+  {
+   "id": "N",
+   "name": "landfill",
+   "lat": 34.6174344,
+   "lon": -87.1013386,
+   "alt": 169.23,
+   "active": true
+  }
+ ],
+ "position_frame": "観測網の中心 (center) を原点とする東・北・上 (m)。WGS84 楕円体で計算。",
+ "altitude_note": "高度の基準 (楕円体高か標高か) は配布元の資料で未確認。ここでは楕円体高として扱った。",
+ "citation": "Lang, T., R. J. Blakeslee, M. T. Wingo, W. Rison, D. Rodeheffer and P. Krehbiel. 2021. North Alabama Lightning Mapping Array (LMA). NASA Global Hydrometeorology Resource Center DAAC, Huntsville, Alabama, U.S.A. https://doi.org/10.5067/NALMA/DATA101"
+}

@@ -1,0 +1,23 @@
+services:
+  web:
+    init: true
+    image: node:24-slim
+    working_dir: /work
+    volumes:
+      - .:/work:ro
+    environment:
+      SERVE_HOST: 0.0.0.0
+    command: ["node", "scripts/serve.mjs"]
+    ports:
+      - "127.0.0.1:${WEB_PORT:-8000}:8000"
+
+  python:
+    init: true
+    profiles: [tools]
+    build: .
+    working_dir: /work
+    volumes:
+      - .:/work
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+    environment:
+      HOME: /tmp

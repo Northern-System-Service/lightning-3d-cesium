@@ -1,0 +1,128 @@
+html, body, #cesiumContainer {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  font-family: "Noto Sans JP", "Yu Gothic UI", "Hiragino Sans", sans-serif;
+}
+
+#panel {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  width: 300px;
+  /* 画面下端のロゴと出典表示に重ならないよう、下に 40px の余白を取る */
+  max-height: calc(100% - 52px);
+  overflow-y: auto;
+  box-sizing: border-box;
+  padding: 14px 16px;
+  background: rgba(14, 21, 38, 0.88);
+  color: #e6e3da;
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+#panel h1 {
+  margin: 0;
+  font-size: 17px;
+}
+
+#panel section {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(230, 227, 218, 0.2);
+}
+
+.sub {
+  margin: 2px 0 0;
+  color: #aeb6c6;
+}
+
+.row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  margin: 4px 0;
+}
+
+.space {
+  justify-content: space-between;
+}
+
+.value {
+  font-weight: 700;
+  color: #f2c94c;
+}
+
+input[type="range"] {
+  width: 100%;
+}
+
+.check {
+  display: block;
+  margin: 2px 0;
+}
+
+button {
+  flex: 1;
+  padding: 5px 8px;
+  border: 1px solid #5a6b8f;
+  border-radius: 4px;
+  background: #1e2b48;
+  color: #e6e3da;
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #2c3a5c;
+}
+
+.legend-bar {
+  height: 12px;
+  border-radius: 3px;
+}
+
+.legend-labels {
+  color: #aeb6c6;
+}
+
+.note {
+  margin: 6px 0 0;
+  color: #aeb6c6;
+}
+
+.credit {
+  font-size: 11px;
+}
+
+@media (max-width: 600px) {
+  #panel {
+    width: calc(100% - 24px);
+    max-height: 45%;
+  }
+}
+
+#timeline {
+  display: block;
+  width: 100%;
+  margin: 4px 0 2px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.35);
+  cursor: pointer;
+}
+
+select {
+  padding: 4px 6px;
+  border: 1px solid #5a6b8f;
+  border-radius: 4px;
+  background: #1e2b48;
+  color: #e6e3da;
+  font: inherit;
+}
+
+#speed {
+  flex: 1;
+}
