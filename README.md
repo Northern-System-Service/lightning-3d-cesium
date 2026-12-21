@@ -2,7 +2,7 @@
 
 **English** | [日本語](README.ja.md)
 
-This repository contains the code introduced in section 3, "3D visualization of lightning", of the FOSS4G Advent Calendar 2026 article "雷のオープンデータとCesiumJSでの可視化" (Open lightning data and its visualization with CesiumJS). It replays lightning discharges observed by the North Alabama Lightning Mapping Array (LMA) in 3D with CesiumJS. Rain clouds drawn from NEXRAD reflectivity and a surface made from GOES-16 cloud top height with a visible image draped over it can be displayed at the same time.
+This repository contains the code introduced in section 3, "3D visualization of lightning", of the [FOSS4G Advent Calendar 2026](https://qiita.com/advent-calendar/2026/foss4g) article ["雷のオープンデータとCesiumJSでの可視化" (Open lightning data and its visualization with CesiumJS)](https://qiita.com/wayama_ryousuke/items/dff3390b9af7f55571a3). It replays lightning discharges observed by the North Alabama Lightning Mapping Array (LMA) in 3D with CesiumJS. Rain clouds drawn from NEXRAD reflectivity and a surface made from GOES-16 cloud top height with a visible image draped over it can be displayed at the same time.
 
 The bundled data covers the 10 minutes from 18:10 to 18:20 UTC on June 12, 2021.
 

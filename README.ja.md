@@ -2,7 +2,7 @@
 
 [English](README.md) | **日本語**
 
-FOSS4G Advent Calendar 2026 の記事「雷のオープンデータとCesiumJSでの可視化」の「3. 雷の3次元可視化」で紹介したコードです。North Alabama Lightning Mapping Array (LMA) が捉えた雷放電を CesiumJS で3次元再生します。NEXRAD の反射強度から描いた雨雲と、GOES-16 の雲頂高度に可視画像を重ねた面を同時に表示できます。
+[FOSS4G Advent Calendar 2026](https://qiita.com/advent-calendar/2026/foss4g) の記事[「雷のオープンデータとCesiumJSでの可視化」](https://qiita.com/wayama_ryousuke/items/dff3390b9af7f55571a3)の「3. 雷の3次元可視化」で紹介したコードです。North Alabama Lightning Mapping Array (LMA) が捉えた雷放電を CesiumJS で3次元再生します。NEXRAD の反射強度から描いた雨雲と、GOES-16 の雲頂高度に可視画像を重ねた面を同時に表示できます。
 
 同梱データの再生期間は 2021 年 6 月 12 日 18:10–18:20 UTC の10分間です。
 
