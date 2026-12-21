@@ -4,6 +4,10 @@ FOSS4G Advent Calendar 2026 の記事「雷のオープンデータとCesiumJS�
 
 同梱データの再生期間は 2021 年 6 月 12 日 18:10–18:20 UTC の10分間です。
 
+## デモ
+
+https://northern-system-service.github.io/lightning-3d-cesium/
+
 ## フォルダ構成
 
 - `docs/` は デモのソースコード一式（ HTML、JavaScript、CSS ）です。
