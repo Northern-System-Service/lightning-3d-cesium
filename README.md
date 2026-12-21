@@ -1,55 +1,59 @@
-# 雷の3次元可視化
+# 3D Lightning Visualization
 
-FOSS4G Advent Calendar 2026 の記事「雷のオープンデータとCesiumJSでの可視化」の「3. 雷の3次元可視化」で紹介したコードです。North Alabama Lightning Mapping Array (LMA) が捉えた雷放電を CesiumJS で3次元再生します。NEXRAD の反射強度から描いた雨雲と、GOES-16 の雲頂高度に可視画像を重ねた面を同時に表示できます。
+**English** | [日本語](README.ja.md)
 
-同梱データの再生期間は 2021 年 6 月 12 日 18:10–18:20 UTC の10分間です。
+This repository contains the code introduced in section 3, "3D visualization of lightning", of the FOSS4G Advent Calendar 2026 article "雷のオープンデータとCesiumJSでの可視化" (Open lightning data and its visualization with CesiumJS). It replays lightning discharges observed by the North Alabama Lightning Mapping Array (LMA) in 3D with CesiumJS. Rain clouds drawn from NEXRAD reflectivity and a surface made from GOES-16 cloud top height with a visible image draped over it can be displayed at the same time.
 
-## デモ
+The bundled data covers the 10 minutes from 18:10 to 18:20 UTC on June 12, 2021.
+
+## Demo
 
 https://northern-system-service.github.io/lightning-3d-cesium/
 
-## フォルダ構成
+The labels on the demo page are in Japanese.
 
-- `docs/` は デモのソースコード一式（ HTML、JavaScript、CSS ）です。
-- `docs/data/` に変換済みの LMA、NEXRAD、GOES-16 データを同梱しています。
-- `scripts/` にローカル配信用サーバー、取得・変換スクリプト、座標変換と GLB 出力の共通処理を収めています。
-- `compose.yaml` で配信とデータ処理のサービスを定義し、`Dockerfile` で Python 環境を構築します。`.dockerignore` で同梱データや取得した元データをビルド対象から除外します。
+## Folder structure
 
-## すぐ見る
+- `docs/` contains the source code of the demo (HTML, JavaScript, CSS).
+- `docs/data/` contains the converted LMA, NEXRAD, and GOES-16 data.
+- `scripts/` contains the local web server, the download and conversion scripts, and the shared code for coordinate conversion and GLB output.
+- `compose.yaml` defines the services for serving the page and processing the data, and `Dockerfile` builds the Python environment. `.dockerignore` keeps the bundled data and the downloaded source data out of the build context.
 
-同梱データを使う場合、インストールするのは Node.js だけです。CesiumJS と地図の読み込みにはインターネット接続が必要です。以降のコマンドはすべてリポジトリのルートで実行します。
+## Quick start
+
+To view the bundled data, Node.js is the only thing you need to install. An internet connection is required to load CesiumJS and the map. Run all of the following commands in the root of the repository.
 
 ```sh
 node scripts/serve.mjs
 ```
 
-ブラウザで <http://localhost:8000/> を開きます。ポート番号を変更する場合は `node scripts/serve.mjs 8080` のように指定できます。終了するときは端末で Ctrl+C を押します。
+Open <http://localhost:8000/> in your browser. To change the port, pass it as an argument, for example `node scripts/serve.mjs 8080`. Press Ctrl+C in the terminal to stop the server.
 
-### Docker を使う場合
+### Using Docker
 
-Docker Compose が使える環境では、Node.js をインストールせずに起動できます。
+If Docker Compose is available, you can start the server without installing Node.js.
 
 ```sh
 docker compose up web
 ```
 
-ブラウザで <http://localhost:8000/> を開きます。ホスト側のポートを変更する場合は、起動前に環境変数 `WEB_PORT` を設定します。例えば 8080 にする場合は Bash で `export WEB_PORT=8080`、PowerShell で `$env:WEB_PORT='8080'` を実行し、<http://localhost:8080/> を開きます。
+Open <http://localhost:8000/> in your browser. To change the port on the host, set the environment variable `WEB_PORT` before starting. For example, to use 8080, run `export WEB_PORT=8080` in Bash or `$env:WEB_PORT='8080'` in PowerShell, then open <http://localhost:8080/>.
 
-終了するときは Ctrl+C を押し、`docker compose down` でコンテナとネットワークを削除します。
+Press Ctrl+C to stop the server, then run `docker compose down` to remove the container and the network.
 
-## 画面の操作
+## Using the page
 
-- 再生速度を選び、再生・一時停止や時刻のスライダーで放電の進み方を確認します。「10分間の全点を重ねる」で分布全体を見られます。
-- 点の色は新しさと高度で切り替えられます。換算 χ² の上限を下げたり、観測局数の下限を上げたりすると、位置の誤差が大きい点を減らせます。
-- 点と推定した放電路を切り替え、点をつなぐ距離を調整します。
-- 「雨雲の立体」と「雲の上面」を個別に切り替え、反射強度の下限や透明度を調整して雷との位置関係を確認します。
+- Choose a playback speed, then use the play/pause button ("再生" / "停止") and the time slider to follow how the discharges progress. Check "10分間の全点を重ねる" (overlay all points of the 10 minutes) to see the whole distribution.
+- Points can be colored by age or by altitude. Lowering the upper limit of the reduced χ² ("換算χ²の上限") or raising the lower limit of the number of stations ("観測局数の下限") removes points with larger location errors.
+- Switch between the points and the estimated discharge channels ("推定した放電路"), and adjust the maximum distance for connecting points.
+- Turn the 3D rain clouds ("雨雲の立体") and the cloud top surface ("雲の上面") on and off individually, and adjust the minimum reflectivity and the opacity to see how they relate to the lightning.
 
-## 自分でデータを取得して変換する
+## Downloading and converting the data yourself
 
-### 環境を準備する
+### Set up the environment
 
-データの変換スクリプトの実行のため Python 3.12 以上が必要です (3.12.3 で確認)。`requirements.txt` では動作確認に使用した各パッケージのバージョンを固定しています。
-以下は venv が使用可能な環境での導入例です。
+The conversion scripts require Python 3.12 or later (tested with 3.12.3). `requirements.txt` pins the package versions used for testing.
+The following is an example for an environment where venv is available.
 
 ```sh
 python3.12 -m venv .venv
@@ -57,43 +61,43 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-#### Docker を使う場合
+#### Using Docker
 
-ホストでの Python のインストールと仮想環境の作成は不要です。初回と `requirements.txt` の変更後に次のコマンドを実行します。
+You do not need to install Python or create a virtual environment on the host. Run the following command the first time and whenever `requirements.txt` changes.
 
 ```sh
 docker compose build python
 ```
 
-Python は既定で UID と GID をともに 1000 として実行します。Linux では生成ファイルの所有者とグループを自分に合わせるため、同じ端末で事前に次のコマンドを実行してください。Windows と macOS の Docker Desktop では通常この設定は不要です。rootless Docker など、ホストとコンテナ間の UID の対応付けが異なる環境では、この設定が適さない場合があります。
+By default, Python runs with both the UID and the GID set to 1000. On Linux, run the following command in the same terminal beforehand so that the generated files are owned by your user and group. This is usually unnecessary with Docker Desktop on Windows and macOS. In environments where UIDs are mapped differently between the host and the container, such as rootless Docker, this setting may not be appropriate.
 
 ```sh
 export LOCAL_UID=$(id -u) LOCAL_GID=$(id -g)
 ```
 
-以降の取得・変換コマンドは、先頭に `docker compose run --rm python` を付けて実行できます。
+The download and conversion commands below can then be run by prefixing them with `docker compose run --rm python`.
 
-### 元データを取得する
+### Download the source data
 
-取得データを格納するディレクトリ `data/lma/` を作成してください。
+Create the directory `data/lma/` for the downloaded data.
 
-[NASA Earthdata](https://urs.earthdata.nasa.gov/) のアカウントを登録し、GHRC DAAC の [North Alabama LMA V1](https://doi.org/10.5067/NALMA/DATA101) から `NALMA_210612_181000_0600.dat.gz` を取得します。解凍せずに `data/lma/` に置いてください。
+Register for a [NASA Earthdata](https://urs.earthdata.nasa.gov/) account and download `NALMA_210612_181000_0600.dat.gz` from [North Alabama LMA V1](https://doi.org/10.5067/NALMA/DATA101) at the GHRC DAAC. Put the file in `data/lma/` without decompressing it.
 
-次のコマンドで NEXRAD KHTX の4件を `data/nexrad/` に、GOES-16 の雲頂高度と可視画像を各11件ずつ `data/goes16/` に保存します。認証は不要です。途中で失敗した場合は再実行すると取得済みのファイルを省略します。
+The following command saves the four NEXRAD KHTX files to `data/nexrad/`, and 11 files each of the GOES-16 cloud top height and the visible imagery to `data/goes16/`. No authentication is required. If the download fails partway, run the command again; files that have already been downloaded are skipped.
 
 ```sh
 python scripts/download_noaa.py
 ```
 
-Docker を使用する場合は以下のコマンドで取得できます。
+With Docker, use the following command.
 
 ```sh
 docker compose run --rm python python scripts/download_noaa.py
 ```
 
-### 変換する
+### Convert
 
-最初に LMA を変換します。残りの2本は LMA の `metadata.json` から原点と開始時刻を読み取るので、どちらを先に実行しても構いません。以下のコマンドは同梱データを上書きします。
+Convert the LMA data first. The other two scripts read the origin and the start time from the LMA `metadata.json`, so they can be run in either order. The following commands overwrite the bundled data.
 
 ```sh
 python scripts/export_lma.py data/lma/NALMA_210612_181000_0600.dat.gz
@@ -102,31 +106,31 @@ python scripts/export_nexrad.py "$meta" data/nexrad/KHTX20210612_*_V06
 python scripts/export_goes.py "$meta" data/goes16
 ```
 
-既定では `docs/data/` の下にそれぞれ `lma/NALMA_210612_181000/`、`nexrad/KHTX_20210612/`、`goes16/M1_20210612/` ができます。各コマンドの `--output` で観測名フォルダの親を変更できます。引数の詳細は `--help` で確認できます。
+By default, `lma/NALMA_210612_181000/`, `nexrad/KHTX_20210612/`, and `goes16/M1_20210612/` are created under `docs/data/`. Use `--output` on each command to change the parent of the observation folder. Run each command with `--help` for details of the arguments.
 
-Docker 環境で変換する場合は、以下のコマンドで実行できます。
-`meta` の設定と参照、ファイル名の `*` の展開はコンテナ内で行うため、最後の2本は単一引用符で囲んで同じ `sh` に渡します。
+With Docker, use the following commands.
+The `meta` variable and the `*` in the file names have to be expanded inside the container, so the last two scripts are enclosed in single quotes and passed to the same `sh`.
 
 ```sh
 docker compose run --rm python python scripts/export_lma.py data/lma/NALMA_210612_181000_0600.dat.gz
 docker compose run --rm python sh -c 'meta=docs/data/lma/NALMA_210612_181000/metadata.json && python scripts/export_nexrad.py $meta data/nexrad/KHTX20210612_*_V06 && python scripts/export_goes.py $meta data/goes16'
 ```
 
-### 別の日時で試す場合
+### Trying another date and time
 
-取得スクリプトは記事の日時専用です。別の日時では同じ地域と時間帯の元データを用意し、LMA から順に変換してください。レーダーは再生開始直前の観測も含め、同じ局のファイルを指定します。衛星は同じ観測開始時刻の ACHAM と CMIPM C02 を組にし、対象期間だけを別フォルダにまとめます。セクターの既定は M1 で、M2 には `--sector M2` を指定します。
+The download script is specific to the date and time used in the article. For another date and time, prepare the source data for the same region and period, and convert the LMA data first. For the radar, specify files from the same station, including the scan just before the start of playback. For the satellite, pair the ACHAM and CMIPM C02 files that have the same scan start time, and put only the target period in a separate folder. The default sector is M1; specify `--sector M2` for M2.
 
-出力先に合わせて `docs/main.js` の `DATA_DIR` と `docs/clouds.js` の `RADAR_DIR`、`SATELLITE_DIR` を変更してください。局名や期間など、画面上の固定表記と出典も確認してください。
+Change `DATA_DIR` in `docs/main.js`, and `RADAR_DIR` and `SATELLITE_DIR` in `docs/clouds.js`, to match the output folders. Also check the fixed text on the page, such as the station name and the period, and the data sources.
 
-## 注意事項
+## Notes
 
-- 点は VHF 電波の放射源の位置です。放電路の線は点から推定したもので、観測値ではありません。光は再生を見やすくするための演出です。
-- LMA の高度基準は未確認です。ここでは楕円体高として扱っています。
-- 同梱の LMA データは、変換時に観測網の中心から 150 km より遠い点と、高度 0〜20 km の範囲外の点を除いています (996,539 点のうち 95,109 点)。
-- `points.glb` は約 25 MB あり、初回の読み込みには時間がかかります。
-- OpenStreetMap のタイルは通常の閲覧向けで、提供は無保証です。大量アクセスはできません。[タイル利用方針](https://operations.osmfoundation.org/policies/tiles/) を確認してください。
+- Each point is the location of a VHF radiation source. The lines of the discharge channels are estimated from the points and are not observed values. The glow is an effect to make the playback easier to follow.
+- The altitude reference of the LMA data has not been confirmed. It is treated as ellipsoidal height here.
+- In the bundled LMA data, points farther than 150 km from the center of the network and points outside the altitude range of 0 to 20 km were removed during conversion (95,109 of 996,539 points).
+- `points.glb` is about 25 MB, so the first load takes some time.
+- OpenStreetMap tiles are intended for normal interactive viewing and are provided without any guarantee. Heavy use is not allowed. See the [Tile Usage Policy](https://operations.osmfoundation.org/policies/tiles/).
 
-## データの出典
+## Data sources
 
 ### LMA
 
@@ -144,12 +148,12 @@ NOAA GOES-R Series, GOES-16 ABI L2 Cloud Top Height (ACHA), Cloud and Moisture I
 
 NOAA Geostationary Operational Environmental Satellites (GOES) 16, 17, 18 & 19 was accessed on 2026-12-07 from https://registry.opendata.aws/noaa-goes.
 
-`docs/data/` のファイルは上記のデータを本リポジトリのスクリプトで加工したもので、NOAA の原データそのものではありません。NOAA による後援・承認を示すものでもありません。
+The files in `docs/data/` were produced by processing the data above with the scripts in this repository. They are not the original NOAA data, and they do not imply any endorsement or approval by NOAA.
 
-### 地図
+### Map
 
 [© OpenStreetMap contributors](https://www.openstreetmap.org/copyright)
 
-## ライセンス
+## License
 
-本リポジトリのコードは MIT License (LICENSE を参照) で公開します。データと外部ライブラリには、それぞれの利用条件が適用されます。
+The code in this repository is released under the MIT License (see LICENSE). The data and the external libraries are subject to their own terms of use.
